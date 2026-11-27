@@ -119,12 +119,15 @@ docker compose up --build -d
 
 ---
 
-## Vercel Deployment (Unified Frontend + FastAPI Serverless)
+## Vercel Deployment (Multi-Service Frontend + FastAPI)
 
-This repository includes `vercel.json`, `api/index.py`, `requirements.txt`, and `.vercelignore` for one-click deployment on Vercel:
+This repository uses [Vercel Services](https://vercel.com/docs/services) (`vercel.json` + `.vercelignore`) to deploy both services in a single Vercel project:
+
+- **`frontend`** (`frontend/`, Vite React SPA) — serves `/` and static assets
+- **`backend`** (`backend/`, FastAPI `app/main.py`) — handles `/api/*`, `/health`, `/docs`, `/redoc`, and `/openapi.json`
 
 1. Import the GitHub repository in **Vercel** with the default Root Directory (`.`).
-2. Vercel builds the React + Vite frontend (`frontend/dist`) and deploys the FastAPI backend as a Python Serverless Function (`api/index.py`), routing `/api/*`, `/health`, `/docs`, and `/openapi.json` to FastAPI.
+2. Test both services together locally with `vercel dev`.
 3. **Recommended Environment Variables in Vercel Project Settings**:
    - `SECRET_KEY`: a long random secret for JWT signing
    - `DATABASE_URL`: a managed PostgreSQL connection string (e.g. Neon, Supabase, or Vercel Postgres — `postgres://` and `postgresql://` URLs are automatically normalized to `postgresql+psycopg://`)
