@@ -1,0 +1,6 @@
+train_number,train_name,service_type,running_days_mask,stop_sequence,station_code,arrival_time,arrival_day_offset,departure_time,departure_day_offset,platform_number,min_halt_minutes,is_technical_halt,distance_km,remarks
+90401,Study Intercity Sample (Up),express,1111100,1,SIM-A,,0,10:15,0,PF-2,5,false,0.0,Sample CSV Origin
+90401,Study Intercity Sample (Up),express,1111100,2,SIM-B,11:05,0,11:08,0,PF-1,2,false,78.0,Intermediate halt
+90401,Study Intercity Sample (Up),express,1111100,3,SIM-C,11:55,0,12:00,0,PF-2,3,false,154.0,Junction halt
+90401,Study Intercity Sample (Up),express,1111100,4,SIM-D,12:55,0,12:58,0,PF-2,2,false,238.0,Single-line crossing
+90401,Study Intercity Sample (Up),express,1111100,5,SIM-E,13:50,0,,0,PF-4,5,false,322.0,Sample CSV Destination

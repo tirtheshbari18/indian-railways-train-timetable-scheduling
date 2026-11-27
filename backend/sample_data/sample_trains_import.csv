@@ -1,0 +1,3 @@
+train_number,name,service_type,running_days_mask,default_rake_type,notes,provenance
+88001,Sample Corridor Express,express,1111111,LHB-22,Replace with official or licensed IR dataset rows,USER_IMPORTED_DATASET
+88002,Sample Corridor Superfast,superfast,1010101,LHB-20,Replace with official or licensed IR dataset rows,USER_IMPORTED_DATASET

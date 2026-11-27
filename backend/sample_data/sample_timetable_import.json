@@ -1,0 +1,49 @@
+[
+  {
+    "train_number": "90501",
+    "train_name": "Study Night Freight / Parcel Sample",
+    "service_type": "freight_study",
+    "running_days_mask": "0101010",
+    "stops": [
+      {
+        "stop_sequence": 1,
+        "station_code": "SIM-A",
+        "arrival_time": null,
+        "arrival_day_offset": 0,
+        "departure_time": "23:15",
+        "departure_day_offset": 0,
+        "platform_number": "PF-5",
+        "min_halt_minutes": 5,
+        "is_technical_halt": false,
+        "distance_km": 0.0,
+        "remarks": "Late night departure"
+      },
+      {
+        "stop_sequence": 2,
+        "station_code": "SIM-B",
+        "arrival_time": "00:25",
+        "arrival_day_offset": 1,
+        "departure_time": "00:35",
+        "departure_day_offset": 1,
+        "platform_number": "PF-3",
+        "min_halt_minutes": 5,
+        "is_technical_halt": true,
+        "distance_km": 78.0,
+        "remarks": "Technical check across midnight"
+      },
+      {
+        "stop_sequence": 3,
+        "station_code": "SIM-C",
+        "arrival_time": "01:45",
+        "arrival_day_offset": 1,
+        "departure_time": null,
+        "departure_day_offset": 1,
+        "platform_number": "PF-4",
+        "min_halt_minutes": 5,
+        "is_technical_halt": false,
+        "distance_km": 154.0,
+        "remarks": "Yard termination"
+      }
+    ]
+  }
+]

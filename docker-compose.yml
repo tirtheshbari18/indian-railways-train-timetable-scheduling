@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: railplan_postgres
+    environment:
+      POSTGRES_USER: railplan
+      POSTGRES_PASSWORD: railplan_dev_password
+      POSTGRES_DB: railplan
+    ports:
+      - "5432:5432"
+    volumes:
+      - railplan_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U railplan -d railplan"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: railplan_backend
+    environment:
+      ENVIRONMENT: development
+      SECRET_KEY: dev-docker-secret-change-in-production
+      DATABASE_URL: postgresql+psycopg://railplan:railplan_dev_password@postgres:5432/railplan
+      BACKEND_CORS_ORIGINS: http://localhost:5173,http://localhost:8080,http://127.0.0.1:8080
+      SEED_DEMO_DATA: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: >
+      sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: railplan_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  railplan_pgdata:
